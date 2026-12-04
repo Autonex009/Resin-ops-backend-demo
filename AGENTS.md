@@ -1,9 +1,5 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Resin Ops backend — agent notes
 
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+- Python FastAPI app (`app/main.py`). Run with `uv run uvicorn app.main:app --port 3002 --reload`.
+- The frontend depends on the exact JSON shapes: numeric columns are returned as strings (e.g. `"246.00"`), dates as `yyyy-mm-dd`, and list rows use camelCase keys with a nested `plant`. Use `app.db.to_json` / `num` rather than FastAPI's default encoder, which would turn Decimals into floats.
+- Raw SQL via psycopg (no ORM). The schema is in `db/schema.sql`; don't change it without updating the live Neon database.
