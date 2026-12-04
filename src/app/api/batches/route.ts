@@ -18,7 +18,8 @@ export async function GET(request: Request) {
   const schedule = searchParams.get("schedule");
   const search = searchParams.get("search")?.trim();
   const page = Math.max(1, Number(searchParams.get("page") ?? "1"));
-  const pageSize = Math.min(100, Math.max(1, Number(searchParams.get("pageSize") ?? "25")));
+  // Capped at 500 (not 100) so the Batch Schedule Timeline, which pulls the full set in one call, sees every batch.
+  const pageSize = Math.min(500, Math.max(1, Number(searchParams.get("pageSize") ?? "25")));
 
   const db = getDb();
 
